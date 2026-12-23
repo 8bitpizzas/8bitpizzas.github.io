@@ -1,0 +1,85 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  color: #fff3df;
+  background: linear-gradient(#100c29, #27134a 58%, #522475 85%, #f06181);
+  text-align: center;
+  font: 18px/1.5 system-ui, sans-serif;
+}
+body::before, body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+body::before {
+  background: url(stars.svg) repeat;
+  animation: drift 32s linear infinite;
+}
+body::after {
+  background: url(city.svg) repeat-x bottom center / auto clamp(74px, 17svh, 180px);
+}
+main { padding: 28px 0 max(96px, 13svh) }
+img { display: block; width: 100% }
+.mascot {
+  width: clamp(104px, 20svh, 188px);
+  margin: auto;
+  position: relative;
+  animation: bob 3s ease-in-out infinite;
+}
+.mascot img { transform: rotate(-9deg); filter: drop-shadow(0 6px #110b31) }
+.mascot::before, .mascot::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  top: 53%;
+  left: -16%;
+  background: currentColor;
+  color: #ffdc54;
+  box-shadow: 5px 0, -5px 0, 0 5px, 0 -5px, 0 10px, 0 -10px;
+}
+.mascot::after { left: 114%; top: 25%; color: #ff879a }
+h1 { width: min(90vw, 760px); margin: 12px auto }
+p { margin: 0; font-size: clamp(16px, 2vw, 21px); text-shadow: 0 2px 3px #160728 }
+h2, small { font-family: "Courier New", monospace; font-weight: bold }
+h2 {
+  font-size: clamp(21px, 3vw, 28px);
+  text-transform: uppercase;
+  letter-spacing: .19em;
+  text-indent: .19em;
+  color: #ffdc58;
+  margin: clamp(26px, 6svh, 64px) 0 13px;
+  text-shadow: 0 3px #a03242;
+}
+.meter {
+  width: min(72vw, 320px);
+  margin: auto;
+  background: #211339;
+  border: 3px solid #ffecd4;
+  padding: 4px;
+  box-shadow: 0 4px #140c29;
+}
+.meter::before {
+  content: "";
+  display: block;
+  height: 13px;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(5% - 3px), #211339 calc(5% - 3px) 5%),
+              linear-gradient(#ffb066 25%, #ff594a 25% 78%, #cc394c 78%);
+  clip-path: inset(0 35% 0 0);
+  animation: heat 3s steps(4) infinite alternate;
+}
+small { display: block; margin-top: 14px; color: #ffe5dd; font-size: 15px }
+@keyframes heat { to { clip-path: inset(0 15% 0 0) } }
+@keyframes bob { 50% { transform: translateY(-9px) } }
+@keyframes drift { to { background-position: 0 -320px } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important }
+}
