@@ -40,15 +40,21 @@ function failed(error) {
 try {
   const missing = Engine.getMissingFeatures({threads: false});
   if (missing.length) throw new Error('Missing browser support for ' + missing.join(', '));
-  const game = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":231644,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
-  game.startGame({
-    onProgress(loaded, total) {
-      if (total > 0) { meter.max = total; meter.value = loaded; }
-    }
-  }).then(() => {
-    document.getElementById('loader').hidden = true;
-    document.getElementById('canvas').focus();
-  }).catch(failed);
+  const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":232764,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+  const pack = config.executable + '.pck';
+  const url = pack + '?v=459636F5AB3046F2';
+  config.fileSizes[url] = config.fileSizes[pack];
+  config.onProgress = (loaded, total) => {
+    if (total > 0) { meter.max = total; meter.value = loaded; }
+  };
+  const game = new Engine(config);
+  // Version the HTTP request while keeping the virtual pack path stable.
+  Promise.all([game.init(config.executable), game.preloadFile(url, pack)])
+    .then(() => game.start({args: ['--main-pack', pack, ...config.args]}))
+    .then(() => {
+      document.getElementById('loader').hidden = true;
+      document.getElementById('canvas').focus();
+    }).catch(failed);
 } catch (error) { failed(error); }
 </script>
 </body>
