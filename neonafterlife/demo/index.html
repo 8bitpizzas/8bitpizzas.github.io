@@ -40,9 +40,9 @@ function failed(error) {
 try {
   const missing = Engine.getMissingFeatures({threads: false});
   if (missing.length) throw new Error('Missing browser support for ' + missing.join(', '));
-  const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":234432,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+  const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":236080,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
   const pack = config.executable + '.pck';
-  const url = pack + '?v=33F411AB68C99F01';
+  const url = pack + '?v=1BC95CE405D67A86';
   config.fileSizes[url] = config.fileSizes[pack];
   config.onProgress = (loaded, total) => {
     if (total > 0) { meter.max = total; meter.value = loaded; }
