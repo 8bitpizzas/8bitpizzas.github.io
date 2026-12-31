@@ -1,0 +1,7 @@
+*.wasm binary
+*.pck binary
+*.png binary
+demo/*.js -text -diff
+demo/*.txt -text -diff
+*.html text eol=lf
+*.css text eol=lf
